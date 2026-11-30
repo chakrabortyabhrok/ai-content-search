@@ -35,6 +35,7 @@ INSTALLED_APPS = [
     "blog",
     "core",
     "rag",
+    "corsheaders"
 ]
 
 REST_FRAMEWORK = {
@@ -51,6 +52,7 @@ MIDDLEWARE = [
     "django.contrib.auth.middleware.AuthenticationMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
+    "corsheaders.middleware.CorsMiddleware",
 ]
 
 ROOT_URLCONF = "blog-project.urls"
@@ -104,6 +106,12 @@ if 'test' in sys.argv:
             'NAME': ':memory:',
         }
     }
+
+# cors allowed origins
+CORS_ALLOWED_ORIGINS = [
+    "http://localhost:5173",
+    "http://127.0.0.1:5173",
+]
 
 # Password validation
 
