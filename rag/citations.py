@@ -21,11 +21,13 @@ def build_sources(hits: list[dict]) -> list[dict]:
     Hits -> the ONE numbered source list used by BOTH the prompt and the JSON.
     Source n in the prompt ([n]) is sources[n - 1] in the response.
 
-    Each source: {post, section, sentence, link, score}
+    Each source: {post, post_slug, section, sentence, link, score}
     """
     return [
         {
             "post": hit["post_title"],
+            "post_slug": hit["post_slug"],  # lets the React app link to /posts/<slug>
+
             "section": hit["section"],
             "sentence": hit["hit"],
             "link": reverse("blog:post_detail", kwargs={"slug": hit["post_slug"]}),
