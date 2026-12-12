@@ -1,4 +1,3 @@
-
 import os
 import dj_database_url
 from pathlib import Path
@@ -35,12 +34,12 @@ INSTALLED_APPS = [
     "blog",
     "core",
     "rag",
-    "corsheaders"
+    "corsheaders",
 ]
 
 REST_FRAMEWORK = {
-    'DEFAULT_AUTHENTICATION_CLASSES': [
-        'rest_framework_simplejwt.authentication.JWTAuthentication',
+    "DEFAULT_AUTHENTICATION_CLASSES": [
+        "rest_framework_simplejwt.authentication.JWTAuthentication",
     ],
 }
 
@@ -80,9 +79,7 @@ DATABASE_URL = os.environ.get("DATABASE_URL")
 if DATABASE_URL:
     DATABASES = {
         "default": dj_database_url.config(
-            default="DATABASE_URL",
-            conn_max_age=60,
-            ssl_require=True
+            default="DATABASE_URL", conn_max_age=60, ssl_require=True
         )
     }
 else:
@@ -99,11 +96,12 @@ else:
 
 # 2. Force SQLite in-memory for tests AFTER setting up default databases
 import sys
-if 'test' in sys.argv:
+
+if "test" in sys.argv:
     DATABASES = {
-        'default': {
-            'ENGINE': 'django.db.backends.sqlite3',
-            'NAME': ':memory:',
+        "default": {
+            "ENGINE": "django.db.backends.sqlite3",
+            "NAME": ":memory:",
         }
     }
 
