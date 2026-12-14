@@ -110,7 +110,6 @@ CORS_ALLOWED_ORIGINS = [
     "http://localhost:5173",
     "http://127.0.0.1:5173",
     "https://blog-cms-frontend-jade.vercel.app",
-    "https://blog-cms-frontend-jade.vercel.app",
 ]
 
 # Password validation
