@@ -1,0 +1,25 @@
+# db service with pgvector image
+services:
+  db:
+    image: pgvector
+    volumes:
+      -
+    environment:
+      - name=value
+
+# web service that builds the Dockerfile
+web:
+  build: .
+  command: python manage.py runserver
+  volumes:
+   - .:/code
+# ports
+  ports:
+   - "8000:8000"
+# environment variables
+  environment:
+   - POSTGRES_NAME=postgres
+   - POSTGRES_USER=postgres
+   - POSTGRES_PASSWORD=postgres
+  depends_on:
+   - db
