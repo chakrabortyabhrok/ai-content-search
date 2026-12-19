@@ -105,6 +105,7 @@ if "test" in sys.argv:
         }
     }
 
+
 # cors allowed origins
 CORS_ALLOWED_ORIGINS = [
     "http://localhost:5173",
